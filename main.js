@@ -23,6 +23,21 @@
   function saveLocal(list) {
     localStorage.setItem(LS_KEY, JSON.stringify(list));
   }
+
+  var OWNER_KEY = "zil_owner_unlocked";
+  var OWNER_PASSWORD = "MamaMia";
+  var STORIES_PER_PAGE = 4;
+  function isOwnerUnlocked() {
+    return sessionStorage.getItem(OWNER_KEY) === "true";
+  }
+  function updateOwnerUI() {
+    var unlocked = isOwnerUnlocked();
+    if ($("#owner-gate")) $("#owner-gate").classList.toggle("hidden", unlocked);
+    if ($("#owner-content")) $("#owner-content").classList.toggle("hidden", !unlocked);
+    document.querySelectorAll(".owner-only").forEach(function (link) {
+      link.textContent = unlocked ? "+ Add Story" : "Owner Login";
+    });
+  }
   function allStories() {
     // built-in (permanent) + browser-saved drafts, newest first
     return BUILTIN_STORIES.concat(getLocal()).sort(function (a, b) {
@@ -49,31 +64,59 @@
   /* ---------- routing ---------- */
   var views = { home: $("#view-home"), reader: $("#view-reader"), about: $("#view-about"), add: $("#view-add") };
   function show(name) {
-    Object.keys(views).forEach(function (k) { views[k].classList.toggle("hidden", k !== name); });
+    Object.keys(views).forEach(function (k) {
+      if (views[k]) views[k].classList.toggle("hidden", k !== name);
+    });
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       a.classList.toggle("active", a.getAttribute("data-nav") === name);
     });
     window.scrollTo(0, 0);
   }
   function route() {
+    if (document.body.getAttribute("data-page") === "story") {
+      var storySlug = new URLSearchParams(location.search).get("story");
+      var story = storySlug && findStory(storySlug);
+      if (story) {
+        renderReader(story);
+        document.title = story.s.title + " — Zombies in Love (?)";
+      } else {
+        $("#reader").textContent = "Sorry, this story could not be found.";
+        document.title = "Story not found — Zombies in Love (?)";
+      }
+      return;
+    }
+
     var h = location.hash || "#/";
     if (h.indexOf("#/story/") === 0) {
       var found = findStory(h.slice(8));
       if (found) { renderReader(found); show("reader"); return; }
     } else if (h === "#/about") { show("about"); return; }
     else if (h === "#/add") { show("add"); return; }
-    renderHome(); show("home");
+    var pageMatch = h.match(/^#\/page\/(\d+)$/);
+    renderHome(pageMatch ? Number(pageMatch[1]) : 1);
+    show("home");
   }
 
   /* ---------- home ---------- */
-  function renderHome() {
+  function renderHome(page) {
     var cards = $("#cards");
     cards.innerHTML = "";
     var list = allStories();
-    $("#story-count").textContent = list.length + (list.length === 1 ? " story" : " stories");
-    list.forEach(function (s) {
+    var pageCount = Math.max(1, Math.ceil(list.length / STORIES_PER_PAGE));
+    page = Math.min(Math.max(page, 1), pageCount);
+    if (location.hash.indexOf("#/page/") === 0 && Number(location.hash.slice(7)) !== page) {
+      location.hash = page === 1 ? "#/" : "#/page/" + page;
+    }
+
+    var firstStory = (page - 1) * STORIES_PER_PAGE;
+    var pageStories = list.slice(firstStory, firstStory + STORIES_PER_PAGE);
+    var lastStory = firstStory + pageStories.length;
+    $("#story-count").textContent = list.length
+      ? (firstStory + 1) + "–" + lastStory + " of " + list.length + (list.length === 1 ? " story" : " stories")
+      : "0 stories";
+    pageStories.forEach(function (s) {
       var a = el("a", "card");
-      a.href = "#/story/" + s.slug;
+      a.href = "story.html?story=" + encodeURIComponent(s.slug);
       var imgWrap = el("div", "card-img");
       if (s.image) {
         var img = el("img"); img.src = s.image; img.alt = s.title; imgWrap.appendChild(img);
@@ -88,6 +131,30 @@
       a.appendChild(imgWrap); a.appendChild(body);
       cards.appendChild(a);
     });
+
+    var pagination = $("#pagination");
+    pagination.innerHTML = "";
+    if (pageCount > 1) {
+      pagination.setAttribute("aria-label", "Story pages");
+      if (page > 1) {
+        var previous = el("a", "page-link", "← Previous");
+        previous.href = page === 2 ? "#/" : "#/page/" + (page - 1);
+        pagination.appendChild(previous);
+      }
+      for (var pageNumber = 1; pageNumber <= pageCount; pageNumber++) {
+        var pageLink = el("a", "page-link" + (pageNumber === page ? " current" : ""), String(pageNumber));
+        pageLink.href = pageNumber === 1 ? "#/" : "#/page/" + pageNumber;
+        if (pageNumber === page) pageLink.setAttribute("aria-current", "page");
+        pagination.appendChild(pageLink);
+      }
+      if (page < pageCount) {
+        var next = el("a", "page-link", "Next →");
+        next.href = "#/page/" + (page + 1);
+        pagination.appendChild(next);
+      }
+    } else {
+      pagination.removeAttribute("aria-label");
+    }
   }
 
   /* ---------- reader ---------- */
@@ -96,7 +163,7 @@
     var r = $("#reader");
     r.innerHTML = "";
 
-    r.appendChild(Object.assign(el("a", "reader-back", "← All stories"), { href: "#/" }));
+    r.appendChild(Object.assign(el("a", "reader-back", "← All stories"), { href: "index.html#/" }));
 
     r.appendChild(el("h1", "reader-title", s.title));
     var meta = el("div", "reader-meta");
@@ -123,14 +190,14 @@
     var chronological = list.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     var pos = chronological.findIndex(function (x) { return x.slug === s.slug; });
     if (pos > 0) {
-      var prev = el("a", null); prev.href = "#/story/" + chronological[pos - 1].slug;
+      var prev = el("a", null); prev.href = "story.html?story=" + encodeURIComponent(chronological[pos - 1].slug);
       prev.appendChild(el("small", null, "← Previous"));
       prev.appendChild(document.createTextNode(chronological[pos - 1].title));
       nav.appendChild(prev);
     }
     if (pos < chronological.length - 1 && pos > -1) {
       var next = el("a", "next");
-      next.href = "#/story/" + chronological[pos + 1].slug;
+      next.href = "story.html?story=" + encodeURIComponent(chronological[pos + 1].slug);
       next.appendChild(el("small", null, "Next →"));
       next.appendChild(document.createTextNode(chronological[pos + 1].title));
       nav.appendChild(next);
@@ -140,7 +207,7 @@
 
   /* ---------- add-story form ---------- */
   var pendingImage = "";
-  $("#f-image").addEventListener("change", function (e) {
+  if ($("#f-image")) $("#f-image").addEventListener("change", function (e) {
     var file = e.target.files[0];
     pendingImage = "";
     if (!file) return;
@@ -152,7 +219,7 @@
     reader.readAsDataURL(file);
   });
 
-  $("#add-form").addEventListener("submit", function (e) {
+  if ($("#add-form")) $("#add-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var title = $("#f-title").value.trim();
     var date = $("#f-date").value;
@@ -174,17 +241,21 @@
     e.target.reset();
     pendingImage = "";
     renderLocalList();
-    setTimeout(function () { location.hash = "#/story/" + list[list.length - 1].slug; }, 600);
+    setTimeout(function () {
+      location.href = "story.html?story=" + encodeURIComponent(list[list.length - 1].slug);
+    }, 600);
   });
 
   function renderLocalList() {
     var box = $("#local-list");
+    if (!box) return;
     var list = getLocal();
     box.innerHTML = "";
     if (!list.length) { box.appendChild(el("p", "muted", "None yet.")); return; }
     list.forEach(function (s) {
       var row = el("div", "local-item");
-      var a = el("a", null, s.title); a.href = "#/story/" + s.slug;
+      var a = el("a", null, s.title);
+      a.href = "story.html?story=" + encodeURIComponent(s.slug);
       row.appendChild(a);
       var btn = el("button", "del-btn", "Delete");
       btn.addEventListener("click", function () {
@@ -196,9 +267,24 @@
     });
   }
 
+  /* ---------- owner access ---------- */
+  if ($("#owner-login")) $("#owner-login").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var password = $("#owner-password").value;
+    if (password === OWNER_PASSWORD) {
+      sessionStorage.setItem(OWNER_KEY, "true");
+      $("#owner-password").value = "";
+      $("#owner-error").textContent = "";
+      updateOwnerUI();
+    } else {
+      $("#owner-error").textContent = "Incorrect password.";
+    }
+  });
+
   /* ---------- boot ---------- */
   window.addEventListener("hashchange", route);
-  $("#f-date").valueAsDate = new Date();
+  if ($("#f-date")) $("#f-date").valueAsDate = new Date();
+  updateOwnerUI();
   renderLocalList();
   route();
 })();

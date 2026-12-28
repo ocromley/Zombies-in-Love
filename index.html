@@ -20,7 +20,7 @@
   <div class="nav-links">
     <a href="#/" data-nav="home">Stories</a>
     <a href="#/about" data-nav="about">About</a>
-    <a href="#/add" class="nav-cta" data-nav="add">+ Add Story</a>
+    <a href="#/add" class="nav-cta owner-only" data-nav="add">Owner Login</a>
   </div>
 </nav>
 
@@ -41,6 +41,7 @@
       <p class="section-note">Newest first · <span id="story-count"></span></p>
     </div>
     <div class="cards" id="cards"></div>
+    <nav class="pagination" id="pagination"></nav>
   </main>
 </section>
 
@@ -69,10 +70,23 @@
 <!-- ============ ADD STORY VIEW ============ -->
 <section id="view-add" class="view hidden">
   <main class="container narrow">
-    <h2 class="page-title">Add a Story</h2>
+    <h2 class="page-title">Owner Area</h2>
+
+    <div id="owner-gate" class="owner-gate">
+      <p>Enter the owner password to add a story.</p>
+      <form id="owner-login" class="owner-login">
+        <label>Password
+          <input type="password" id="owner-password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="btn">Unlock</button>
+        <p id="owner-error" class="owner-error" role="alert"></p>
+      </form>
+    </div>
+
+    <div id="owner-content" class="hidden">
     <p class="muted">Stories you add here are saved in <strong>this browser only</strong> (localStorage)
     — great for drafting. To publish a story permanently for all visitors, paste it into
-    <code>js/stories.js</code> following the format of the existing stories.</p>
+    <code>stories.js</code> following the format of the existing stories.</p>
 
     <form id="add-form" class="add-form">
       <label>Title
@@ -95,6 +109,7 @@
 
     <h3 class="sub-title">Stories saved in this browser</h3>
     <div id="local-list" class="local-list"><p class="muted">None yet.</p></div>
+    </div>
   </main>
 </section>
 
