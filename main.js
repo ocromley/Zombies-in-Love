@@ -101,6 +101,7 @@
     r.appendChild(el("h1", "reader-title", s.title));
     var meta = el("div", "reader-meta");
     meta.appendChild(el("span", null, fmtDate(s.date)));
+    meta.appendChild(el("span", "author", "by Gregory Grzegorzowicz"));
     var isLocal = getLocal().some(function (x) { return x.slug === s.slug; });
     if (isLocal) meta.appendChild(el("span", "badge", "Saved in this browser"));
     r.appendChild(meta);

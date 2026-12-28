@@ -53,7 +53,7 @@ const BUILTIN_STORIES = [
       { t: "p", x: "“Bless me, Father, for I have sinned,” I started. “It has been one month since my last confession. Father, I lost my job last Friday. I have been unpleasant with my wife, my sister-in-law, and my kids. These are my sins.”" },
       { t: "p", x: "I don't remember too much of what he said. But he gave me a penance of praying the Litany to St. Joseph. He always gives me that penance. There's a very good Polish-language prayer book with many copies in the church. I picked one up. He said: “Do you know Polish?” I said, in broken Polish, “Tro-shych-kee.” He said: “Do you have a smart phone? You can find it in English.” I told him that I don't have a smart phone." },
       { t: "p", x: "Then he was about to offer me money. He understood that I'm out of work, and he wanted to help. “I just lost my job last Friday,” I said. “I'm ok.” “Well, don't forget I'm here if you need something,” he added." },
-      { t: "p", x: "I was impressed by his beautiful example of priestly ministry." }
+      { t: "p", x: "I was impressed by his beautiful example. ‘God is The Boss.’" }
     ]
   },
   {
