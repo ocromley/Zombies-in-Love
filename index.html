@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zombies in Love (?) — by Gregory Grzegorzowicz</title>
+<meta name="description" content="An ongoing story collection by Gregory Grzegorzowicz (a pseudonym). Fiction, buses, churches, nursing homes, and the zombies in love.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧟</text></svg>">
+<base target="_blank">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="nav-brand" href="#/">
+    <span class="nav-z">Zombies in Love</span> <span class="nav-q">(&nbsp;?&nbsp;)</span>
+  </a>
+  <div class="nav-links">
+    <a href="#/" data-nav="home">Stories</a>
+    <a href="#/about" data-nav="about">About</a>
+    <a href="#/add" class="nav-cta" data-nav="add">+ Add Story</a>
+  </div>
+</nav>
+
+<!-- ============ HOME VIEW ============ -->
+<section id="view-home" class="view">
+  <header class="hero" style="background-image:linear-gradient(180deg, rgba(20,16,12,.45) 0%, rgba(20,16,12,.55) 55%, var(--paper) 100%), url('assets/zombies-in-love.png');">
+    <div class="hero-inner">
+      <p class="hero-kicker">An ongoing story collection</p>
+      <h1 class="hero-title">Zombies in Love <span class="hero-q">(?)</span></h1>
+      <p class="hero-sub">(You call that love?)</p>
+      <p class="hero-byline">by <em>Gregory Grzegorzowicz</em> <span class="pseudo">(a pseudonym)</span></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-head">
+      <h2>Latest Stories</h2>
+      <p class="section-note">Newest first · <span id="story-count"></span></p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </main>
+</section>
+
+<!-- ============ READER VIEW ============ -->
+<section id="view-reader" class="view hidden">
+  <main class="container reader-wrap" id="reader"></main>
+</section>
+
+<!-- ============ ABOUT VIEW ============ -->
+<section id="view-about" class="view hidden">
+  <main class="container narrow">
+    <h2 class="page-title">About</h2>
+    <div class="prose">
+      <p><strong>Zombies in Love (?)</strong> is an ongoing collection of short fictional stories,
+      written under the pseudonym <em>Gregory Grzegorzowicz</em>. The stories are set in and around
+      the (fictional) Roman Catholic Archdiocese of Walker, Iowa — a place that is not even the see
+      of a diocese, let alone an archdiocese.</p>
+      <blockquote class="disclaimer">This is a work of fiction. All characters and events depicted in this
+      work are fictitious. Any resemblance to actual persons, living or dead, is entirely coincidental.</blockquote>
+      <p>Illustrations are AI-generated. The opinions of the narrator — especially regarding mobile
+      phones, fake eyelashes, and pizza — are his own.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ============ ADD STORY VIEW ============ -->
+<section id="view-add" class="view hidden">
+  <main class="container narrow">
+    <h2 class="page-title">Add a Story</h2>
+    <p class="muted">Stories you add here are saved in <strong>this browser only</strong> (localStorage)
+    — great for drafting. To publish a story permanently for all visitors, paste it into
+    <code>js/stories.js</code> following the format of the existing stories.</p>
+
+    <form id="add-form" class="add-form">
+      <label>Title
+        <input type="text" id="f-title" required placeholder="e.g. The Second Interview">
+      </label>
+      <label>Date
+        <input type="date" id="f-date" required>
+      </label>
+      <label>Image <span class="muted">(optional — PNG/JPG, will be stored in this browser)</span>
+        <input type="file" id="f-image" accept="image/*">
+      </label>
+      <label>Story text <span class="muted">(blank line between paragraphs)</span>
+        <textarea id="f-body" rows="14" required placeholder="I woke up my wife Alena..."></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn">Save Story</button>
+        <span class="muted" id="form-msg"></span>
+      </div>
+    </form>
+
+    <h3 class="sub-title">Stories saved in this browser</h3>
+    <div id="local-list" class="local-list"><p class="muted">None yet.</p></div>
+  </main>
+</section>
+
+<footer class="footer">
+  <p class="footer-brand">Zombies in Love <span class="nav-q">(?)</span></p>
+  <p>by Gregory Grzegorzowicz (a pseudonym)</p>
+  <p class="footer-disc">This is a work of fiction. All characters and events depicted are fictitious.
+  Any resemblance to actual persons, living or dead, is entirely coincidental.</p>
+</footer>
+
+<script src="js/stories.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
