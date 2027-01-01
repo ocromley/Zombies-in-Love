@@ -118,21 +118,20 @@
     pageStories.forEach(function (s) {
       var a = el("a", "card");
       a.href = "story.html?story=" + encodeURIComponent(s.slug);
-      var imgWrap = el("figure", "card-figure");
-      var image = el("div", "card-img");
       if (s.image) {
+        var imgWrap = el("figure", "card-figure");
+        var image = el("div", "card-img");
         var img = el("img"); img.src = s.image; img.alt = s.title; image.appendChild(img);
-      } else {
-        image.style.background = "linear-gradient(135deg,#3f6b4f,#9b2c2c)";
+        imgWrap.appendChild(image);
+        imgWrap.appendChild(el("figcaption", "image-caption", IMAGE_CAPTION));
       }
-      imgWrap.appendChild(image);
-      if (s.image) imgWrap.appendChild(el("figcaption", "image-caption", IMAGE_CAPTION));
       var body = el("div", "card-body");
       body.appendChild(el("span", "card-date", fmtDate(s.date)));
       body.appendChild(el("h3", "card-title", s.title));
       body.appendChild(el("p", "card-excerpt", excerpt(s)));
       body.appendChild(el("span", "card-read", "Read story →"));
-      a.appendChild(imgWrap); a.appendChild(body);
+      if (s.image) a.appendChild(imgWrap);
+      a.appendChild(body);
       cards.appendChild(a);
     });
 

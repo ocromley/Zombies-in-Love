@@ -107,5 +107,26 @@ const BUILTIN_STORIES = [
       { t: "p", x: "Truly incredible (providential?) that, on my own I had been unable to contact the St. Edmund Campion Association, but, through my unexpected meeting with Sr. Margaret, I corresponded with the senior officer!" },
       { t: "p", x: "I wanted Alena to meet Sr. Margaret, so we went to carol for her on Christmas Day. We sang some English carols and some Belarusian carols that we knew were similar to some Polish carols. Sister recognized them and joined along. Alena told Sister that her last name, Novik, was certainly Belarusian, not Polish, as Sister had been told. Sister did not deny the possibility." }
     ]
+  },
+  {
+    slug: "welcoming-the-stranger",
+    title: "Welcoming the Stranger",
+    date: "2026-12-26",
+    image: "assets/welcoming-the-stranger.png",
+    paragraphs: [
+      { t: "p", x: "On Saturday December 26, 2026, the morning Divine Liturgy was really rocking at St. Roman's Belarusian Catholic Church in Walker, Iowa. It was Communion time, and my wife was singing a popular Christmas carol, and many in the church were joining in, including me, to the left of her, and our three daughters, to the right of her. (Our three sons were serving at the altar.)" },
+      { t: "p", x: "I went up for Communion. As I was returning, I noticed that a woman I didn't know was now standing to the left of my wife, where I had been, and singing. No problem. Obviously, she was inspired and wanted to sing at the microphone. But the church was very crowded, more than literally standing room only. (People were even standing on the stairs that go up to the balcony.) So, it was a challenge to find a place to stand (not even thinking about sitting). But I found a place, fairly out of the way." },
+      { t: "p", x: "And after Liturgy, there was a Christmas play presented by some first-graders, one of whom was my nephew Bartholomew. I was able to find a seat where I could watch, on the left side of the church. (My wife stands in front, on the right.) They performed very well, I would say. They seemed to know their lines and sang well. Finally, the “strange lady” left my wife's side, and I returned." },
+      { t: "p", x: "My wife didn't know her, really. My wife said her name was Maria and that she sang very well, harmonizing in a lower voice, alto, my wife said. I'm glad Maria had the opportunity to use her talent and spontaneously join in the singing, in a position of prominence." }
+    ]
+  },
+  {
+    slug: "first-responder",
+    title: "First Responder",
+    date: "2026-12-29",
+    paragraphs: [
+      { t: "p", x: "On Tuesday December 29, 2026, five of my children joined me at 8:30 a.m. Mass at St. John of the Cross Roman Catholic Church. (One daughter went to 7:30 a.m. confession with a friend.) It was the feast of St. Thomas Becket, and Fr. Joe, the pastor, preached about it. A little before Communion time, I heard a thud come from the right side of the church. Not a usual sound. I looked. An older lady had passed out. I immediately went to her, as did a younger guy. We helped her, slowly, sit on the pew. Some other people came to her. One lady brought her a glass of water. A little later, the sacristan called an ambulance, to at least check out the lady." },
+      { t: "p", x: "When we got home, I told the kids that I was, technically, a first responder. They didn't think so. And I sent an email to Fr. Joe reminding him that Pope Francis said the Church is a field hospital." }
+    ]
   }
 ];
